@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang ❤️</title>
+    <style>
+        /* Desain Dasar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe4e1;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background-color: white;
+            width: 90%;
+            max-width: 400px;
+            height: 580px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 3px solid #ffb6c1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sistem Slide */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Slide Active */
+        .active {
+            display: flex;
+        }
+
+        /* ANIMASI PER SLIDE MUNCUL */
+        .active h1 {
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .active .polaroid {
+            animation: slideUp 0.7s ease-out forwards;
+        }
+        .active p {
+            animation: fadeIn 0.8s ease-in forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes slideUp {
+            0% { transform: translateY(30px) rotate(-3deg); opacity: 0; }
+            100% { transform: translateY(0) rotate(-3deg); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Efek Foto Pembuka Bergoyang Bulat */
+        .foto-pembuka {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ff69b4;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            animation: shake 0.5s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes shake { 
+            0% { transform: rotate(-5deg); } 
+            100% { transform: rotate(5deg); } 
+        }
+
+        /* Desain Polaroid */
+        .polaroid {
+            background: white;
+            padding: 10px;
+            padding-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            opacity: 0;
+        }
+        .polaroid img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* Tombol */
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #ff1493;
+            transform: translateY(-2px);
+        }
+
+        h1 { color: #ff69b4; margin-bottom: 10px; font-size: 24px; opacity: 0; }
+        p { color: #555; line-height: 1.5; font-size: 14px; padding: 0 10px; opacity: 0; }
+
+        .balloon { position: absolute; bottom: -50px; font-size: 30px; animation: floatUp 4s linear forwards; z-index: 100; }
+        @keyframes floatUp { to { transform: translateY(-700px); opacity: 0; } }
+
+        /* ANIMASI EMOT NGAPUNG DI BACKGROUND */
+        .floating-emot {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floatBackground 6s linear infinite;
+            z-index: 1;
+        }
+        @keyframes floatBackground {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+        }
+
+        /* DESAIN FOTO RANDOM MUNCUL ACAK */
+        .random-photo {
+            position: absolute;
+            background: white;
+            padding: 8px;
+            padding-bottom: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 1px solid #ddd;
+            z-index: 50;
+            animation: popUpPhoto 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            cursor: pointer;
+        }
+        .random-photo img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+        @keyframes popUpPhoto {
+            0% { transform: scale(0); opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sistem Audio -->
+    <audio id="bg-music" loop controls style="position: absolute; bottom: 10px; right: 10px; z-index: 999; width: 200px; height: 30px; opacity: 0.6;">
+        <source src="musik.mp3" type="audio/mpeg">
+        <source src="musik" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+
+        <!-- SLIDE 1: PEMBUKA -->
+        <div class="slide active" id="slide1">
+            <img src="pembuka.jpg" class="foto-pembuka" alt="Foto Pembuka">
+            <h1 style="opacity: 1;">Happy Birthday, Sayang! 🎂❤️</h1>
+            <p style="opacity: 1;">Pacar kamu yang ganteng ini mau ngasih liat sesuatu, klik tombolnya ya sayang!!!</p>
+            <button onclick="mulaiWeb()">Buka Kado 😊</button>
+        </div>
+
+        <!-- SLIDE 2: UCAPAN LUCU -->
+        <div class="slide" id="slide2">
+            <div class="polaroid"><img src="foto1.jpg" alt="Foto 1"></div>
+            <h1>SELAMAT ULANG TAHUN SAYANGKU...</h1>
+            <p>Selamat ulang tahun sayangku, selamat bertambahnya usia, semoga di umur yang ke 19 ini kamu jadi makin pinter hehe..., sehat selalu, bahagia selalu, dan apa yang kamu semogakan tersemogakan</p>
+            <button onclick="nextSlide(3)">Lanjut 👉</button>
+        </div>
+
+        <!-- SLIDE 3: UCAPAN MOMEN / TERIMA KASIH -->
+        <div class="slide" id="slide3">
+            <div class="polaroid"><img src="foto2.jpg" alt="Foto 2"></div>
+            <h1>Makasih Ya Sayang.. 🥰</h1>
+            <p>Makasih banyak sayang sudah bertahan sampai detik ini dan selalu kuat dengan semua cobaan, terimakasih kamu sudah ada di kehidupan aku and menjadi warna di hidup aku, hidup lebih lama lagi ya sayang...</p>
+            <button onclick="nextSlide(4)">Lanjut Lagi 👉</button>
+        </div>
+
+        <!-- SLIDE 4: DOA DAN HARAPAN -->
+        <div class="slide" id="slide4">
+            <div class="polaroid"><img src="foto3.jpg" alt="Foto 3"></div>
+            <h1>Wish You All The Best 🤲✨</h1>
+            <p>Dimanapun kamu berada, aku doain semoga kamu selalu sehat, dilimpahkan rezekinya, dimudahkan segala urusannya, dan apa yang kamu cita-citakan bisa secepatnya terwujud!</p>
+            <button onclick="nextSlide(5)">Klik Lagi Belum Habis 👉</button>
+        </div>
+
+        <!-- SLIDE 5: UNGKAPAN ROMANTIS / JANJI -->
+        <div class="slide" id="slide5">
+            <div class="polaroid"><img src="foto4.jpg" alt="Foto 4"></div>
+            <h1>i.m so proud of you❤️</h1>
+            <p>Aku bangga sama kamu, sekarang kamu sudah mulai masuk dalam dunia pekerjaan, aku bangga sama kamu. kamu gapernah nyerah dengan apapun rintangannya, dengan apapun halangannya, dengan berbagai perkataan seseorang terhadap kamu, tapi kamu tetap kuat, kamu tetap sabar, aku sangat sangat bangga sama kamu, sekali lagi aku ucapin selamat ulang tahun sayang, I LOVE U MORE SAYANGKU...</p>
+            <button onclick="nextSlide(6)">Halaman Terakhir 💌</button>
+        </div>
+
+        <!-- SLIDE 6: PENUTUP / BONUS INTERAKTIF -->
+        <div class="slide" id="slide6">
+            <h1 style="font-size: 50px; margin-bottom: 0;">🎉🌸</h1>
+            <h1>Sekali Lagi, HBD Sayang!</h1>
+            <p>Selesai deh surat kecil dari aku. Semoga kamu suka ya! Coba pencet tombol di bawah ini deh...</p>
+            <button onclick="kasihKejutan()">Klik Kalau Sayang Paisal ❤️</button>
+        </div>
+
+    </div>
+
+    <script>
+        function mulaiWeb() {
+            var music = document.getElementById("bg-music");
+            music.play().then(function() {
+                console.log("Musik sukses diputar!");
+            }).catch(function(e) { 
+                console.log("Gagal putar otomatis, silakan pakai tombol player di pojok."); 
+            });
+            nextSlide(2);
+        }
+
+        function nextSlide(slideNumber) {
+            var slides = document.querySelectorAll('.slide');
+            slides.forEach(function(slide) { slide.classList.remove('active'); });
+            document.getElementById('slide' + slideNumber).classList.add('active');
+
+            if(slideNumber === 6) {
+                mulaiEmotNgapung();
+            }
+        }
+
+        function mulaiEmotNgapung() {
+            var emojies = ['❤️', '💖', '✨', '🌸', '🎈', '🥰'];
+            setInterval(function() {
+                if(document.getElementById('slide6').classList.contains('active')) {
+                    var emot = document.createElement('div');
+                    emot.classList.add('floating-emot');
+                    emot.innerText = emojies[Math.floor(Math.random() * emojies.length)];
+                    emot.style.left = Math.random() * 100 + '%';
+                    emot.style.animationDuration = Math.random() * 3 + 4 + 's';
+                    document.body.appendChild(emot);
+                    setTimeout(() => emot.remove(), 7000);
+                }
+            }, 400);
+        }
+
+        function kasihKejutan() {
+            var emojies = ['🎈', '❤️', '🌸', '✨', '🎂', '💖'];
+            for (let i = 0; i < 25; i++) {
+                setTimeout(function() {
+                    var balloon = document.createElement('div');
+                    balloon.classList.add('balloon');
+                    balloon.innerText = emojies[Math.floor(Math.random() * emojies.length)];
+                    balloon.style.left = Math.random() * 100 + '%';
+                    balloon.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    document.body.appendChild(balloon);
+                    setTimeout(() => balloon.remove(), 4000);
+                }, i * 120);
+            }
+
+            // DI SINI DAFTAR FOTO YANG AKAN DIACAK (Sudah ditambah sampai foto10.jpg)
+            var listFoto = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg', 'foto4.jpg', 'foto5.jpg', 'foto6.jpg', 'foto7.jpg', 'foto8.jpg', 'foto9.jpg', 'foto10.jpg', 'pembuka.jpg'];
+            var fotoAcak = listFoto[Math.floor(Math.random() * listFoto.length)];
+
+            var divFoto = document.createElement('div');
+            divFoto.classList.add('random-photo');
+            
+            var topRandom = Math.random() * 65 + 5; 
+            var leftRandom = Math.random() * 65 + 5; 
+            var rotasiRandom = Math.random() * 40 - 20; 
+
+            divFoto.style.top = topRandom + '%';
+            divFoto.style.left = leftRandom + '%';
+            divFoto.style.transform = 'rotate(' + rotasiRandom + 'deg)';
+
+            divFoto.innerHTML = '<img src="' + fotoAcak + '" alt="Surprise Photo">';
+            document.body.appendChild(divFoto);
+
+            // Supaya foto otomatis menghilang sendiri setelah 3 detik
+            setTimeout(function() {
+                divFoto.style.transition = "opacity 0.5s ease";
+                divFoto.style.opacity = "0"; 
+                setTimeout(() => divFoto.remove(), 500); 
+            }, 3000); 
+
+            divFoto.onclick = function() {
+                this.remove();
+            };
+        }
+    </script>
+</body>
+</html>
